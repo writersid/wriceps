@@ -141,4 +141,11 @@ npm run language:eval    # rerun syllable, part-of-speech, and word-list accurac
   - Draft status strip on constraint sets: live word count against the target (✓ when met, coral when over) and the bonus clock, across the top of the draft box so it stays visible with the keyboard open. The bonus chip now shows only the rule. `countedWords` in `lib/engine/score.ts` (shared with scoring), `wordProgress` in `lib/notes.ts`, `status` slot in `draft-editor.tsx`. Fill-in and blackout screens don't have it yet.
   - Adjectives used as nouns ("the common good", "do some good") are no longer flagged: `usedAsNoun` in `lib/language/noun-use.ts`, used by `tagWords` and by `evaluate-pos.mjs`. Accuracy figures unchanged. Known gap: "The good outweighs the bad" (tagger reads outweighs as a noun).
   - Also from beta feedback, not done: a "4+ letter words" rule (being planned); repeats aren't checked on sets without the no-repeats rule, which one tester expected.
+- **SEO fixes (2026-11-28)**, from the marketing studio's audit (`D:\marketing-studio\brands\wriceps\seo\audit-2026-11-27.md`):
+  - `app/sitemap.ts` (home, privacy, every set) and `app/robots.ts` (allow all, AI crawlers included).
+  - `lib/seo.ts`: `SITE_URL`, the home title and description, and `pageMetadata(path, title, description)` for canonical, Open Graph, and X tags. Canonicals are set per page, not in the layout (the layout's would pass down to /privacy and the 404 page).
+  - Watch out: a page's own `openGraph` replaces the image from `app/opengraph-image.tsx`, so `pageMetadata` names the image again.
+  - Set titles and descriptions in `content/seo.ts`, copied exactly from the studio's `seo/set-pages-copy.md`; `content/content.test.ts` checks every set has one. A new set needs an entry there.
+  - WebSite and WebApplication JSON-LD on the home page (author Sid Sharma, GitHub and X as sameAs, price 0). `app/not-found.tsx` ("Missed rep."). Footer X link is now @anignorantatom.
+  - Sid's to-dos: Rich Results Test on the homepage; submit the sitemap in Search Console and Bing.
 - **Next step:** Sid runs `TESTING.md` on Android and iPhone at www.wriceps.com (includes the pending iPhone checks for 5a and 5b). Then the rest of Phase 7: Sentry.
