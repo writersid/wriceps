@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageFrame } from "@/app/components/page-frame";
 import { blackoutSets } from "@/content/blackout";
 import { constraintSets } from "@/content/constraint";
 import { fillInSets } from "@/content/fill-in";
+import { setSeo } from "@/content/seo";
+import { pageMetadata } from "@/lib/seo";
 import { BlackoutScreen } from "./blackout-screen";
 import { ConstraintScreen } from "./constraint-screen";
 import { FillInScreen } from "./fill-in-screen";
@@ -12,6 +15,12 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   return [...constraintSets, ...fillInSets, ...blackoutSets].map((set) => ({ id: set.id }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/sets/[id]">): Promise<Metadata> {
+  const { id } = await params;
+  const seo = setSeo[id];
+  return seo ? pageMetadata(`/sets/${id}`, seo.title, seo.description) : {};
 }
 
 export default async function SetPage({ params }: PageProps<"/sets/[id]">) {

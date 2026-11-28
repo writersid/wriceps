@@ -10,7 +10,7 @@ export function SiteFooter() {
         <a href="https://github.com/writersid" target="_blank" rel="noopener noreferrer" className={link}>
           GitHub
         </a>
-        <a href="https://x.com/ThisisSidSharma" target="_blank" rel="noopener noreferrer" className={link}>
+        <a href="https://x.com/anignorantatom" target="_blank" rel="noopener noreferrer" className={link}>
           X
         </a>
         <Link href="/privacy" className={link}>

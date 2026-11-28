@@ -4,8 +4,13 @@ import type { Metadata } from "next";
 import { PageFrame } from "@/app/components/page-frame";
 import { blackoutSets } from "@/content/blackout";
 import { openingLines } from "@/content/constraint";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Privacy and credits · Wriceps" };
+export const metadata: Metadata = pageMetadata(
+  "/privacy",
+  "Privacy and credits · Wriceps",
+  "No accounts, no cookies, and your writing stays on your device. How Wriceps counts plays, and the public-domain books its passages come from.",
+);
 
 // Read when the site is built; the page is static.
 const notices = readFileSync(path.join(process.cwd(), "NOTICES.md"), "utf8");

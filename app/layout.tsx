@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_URL } from "@/lib/seo";
 import { themeScript } from "./theme";
 import "./globals.css";
 
@@ -16,10 +17,9 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   // Makes the link preview image's address absolute; crawlers need that.
-  metadataBase: new URL("https://www.wriceps.com"),
-  title: "Wriceps | Short Writing Exercises for Daily Practice",
-  description:
-    "Free writing exercises in short sets: write under word rules, fill in the blanks, or make a blackout poem. Each set is scored, with tips as you write.",
+  metadataBase: new URL(SITE_URL),
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

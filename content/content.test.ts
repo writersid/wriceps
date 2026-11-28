@@ -9,6 +9,7 @@ import { blackoutSets } from "./blackout";
 import { constraintSets } from "./constraint";
 import { fillInSets } from "./fill-in";
 import { howToPlay } from "./how-to-play";
+import { setSeo } from "./seo";
 
 const allSets = [...constraintSets, ...fillInSets, ...blackoutSets];
 
@@ -16,6 +17,10 @@ describe("content", () => {
   it("has unique set ids across mechanics, since they share /sets/[id]", () => {
     const ids = allSets.map((s) => s.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("has a search title and description for every set, and none extra", () => {
+    expect(Object.keys(setSeo).sort()).toEqual(allSets.map((s) => s.id).sort());
   });
 
   it("keeps time limits in bonus rules only", () => {

@@ -1,8 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { blackoutSets } from "@/content/blackout";
 import { constraintSets } from "@/content/constraint";
 import { fillInSets } from "@/content/fill-in";
 import { howToPlay, type Mechanic } from "@/content/how-to-play";
+import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata, SITE_URL } from "@/lib/seo";
 import { BestBadge } from "./components/best-badge";
 import { HowToPlaySheet } from "./components/how-to-play-sheet";
 import { PageFrame } from "./components/page-frame";
@@ -14,9 +16,37 @@ const sections: { mechanic: Mechanic; sets: { id: string; title: string; blurb: 
   { mechanic: "blackout", sets: blackoutSets },
 ];
 
+export const metadata: Metadata = pageMetadata("/", HOME_TITLE, HOME_DESCRIPTION);
+
+// Structured data for search engines and AI answers.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name: "Wriceps", url: `${SITE_URL}/` },
+    {
+      "@type": "WebApplication",
+      name: "Wriceps",
+      url: `${SITE_URL}/`,
+      description: HOME_DESCRIPTION,
+      applicationCategory: "EducationalApplication",
+      operatingSystem: "Any",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      author: {
+        "@type": "Person",
+        name: "Sid Sharma",
+        sameAs: ["https://github.com/writersid", "https://x.com/anignorantatom"],
+      },
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <PageFrame>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <h1 className="font-display text-4xl leading-tight font-extrabold">Build your writing muscles.</h1>
       <p className="-mt-2 text-muted">Short writing workouts.</p>
       {sections.map(({ mechanic, sets }) => (
